@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog | SNT Events</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ---- FEATURED ARTICLE ---- */
+    .featured-article {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-mid);
+      background: var(--white);
+      margin-bottom: 5rem;
+    }
+    .featured-article-img {
+      position: relative;
+      overflow: hidden;
+      min-height: 460px;
+    }
+    .featured-article-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+    .featured-article:hover .featured-article-img img { transform: scale(1.04); }
+    .featured-badge {
+      position: absolute;
+      top: 1.5rem; left: 1.5rem;
+      background: var(--gold);
+      color: var(--white);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.4rem 0.9rem;
+      border-radius: 50px;
+    }
+    .featured-article-body {
+      padding: 3.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .featured-article-body .blog-meta { margin-bottom: 1rem; }
+    .featured-article-body .blog-card-title {
+      font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+      margin-bottom: 1rem;
+      line-height: 1.25;
+    }
+    .featured-article-body .blog-card-excerpt { font-size: 0.92rem; margin-bottom: 1.75rem; }
+
+    /* ---- BLOG GRID ---- */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    /* ---- BLOG SIDEBAR ---- */
+    .blog-layout {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 4rem;
+      align-items: start;
+    }
+    .sidebar-widget {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 2rem;
+    }
+    .sidebar-widget-title {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--navy);
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--cream);
+    }
+    .category-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .category-list li a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      font-size: 0.88rem;
+      color: var(--charcoal);
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--cream);
+      transition: color var(--transition-fast);
+    }
+    .category-list li a:hover { color: var(--gold); }
+    .category-list li a span {
+      background: var(--off-white);
+      color: var(--mid-grey);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 50px;
+    }
+    .popular-post {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--cream);
+    }
+    .popular-post:last-child { border-bottom: none; padding-bottom: 0; }
+    .popular-post-img {
+      width: 68px; height: 68px;
+      border-radius: var(--radius-sm);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .popular-post-title {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      color: var(--navy);
+      line-height: 1.35;
+      margin-bottom: 0.3rem;
+    }
+    .popular-post-date { font-size: 0.75rem; color: var(--mid-grey); }
+    .tag-cloud { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tag-pill {
+      display: inline-block;
+      padding: 0.35rem 0.85rem;
+      border-radius: 50px;
+      border: 1.5px solid var(--light-grey);
+      font-size: 0.78rem;
+      color: var(--mid-grey);
+      text-decoration: none;
+      transition: all var(--transition-fast);
+    }
+    .tag-pill:hover { background: var(--navy); border-color: var(--navy); color: var(--white); }
+    .newsletter-widget { background: var(--navy); color: var(--white); }
+    .newsletter-widget .sidebar-widget-title { color: var(--white); border-color: rgba(255,255,255,0.1); }
+    .newsletter-widget p { font-size: 0.85rem; color: rgba(255,255,255,0.65); margin-bottom: 1rem; }
+    .newsletter-widget input[type="email"] {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.08);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      outline: none;
+      margin-bottom: 0.75rem;
+    }
+    .newsletter-widget input::placeholder { color: rgba(255,255,255,0.4); }
+    .newsletter-widget button {
+      width: 100%;
+      padding: 0.75rem;
+      background: var(--gold);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background var(--transition-fast);
+    }
+    .newsletter-widget button:hover { background: var(--gold-light); }
+
+    /* ---- BLOG TOP HEADER ---- */
+    .blog-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    /* ---- LOAD MORE ---- */
+    .load-more-wrap { text-align: center; margin-top: 3.5rem; }
+
+    @media (max-width: 1024px) {
+      .blog-layout { grid-template-columns: 1fr; }
+      .blog-grid { grid-template-columns: 1fr 1fr; }
+      .featured-article { grid-template-columns: 1fr; }
+      .featured-article-img { min-height: 280px; }
+    }
+    @media (max-width: 768px) {
+      .blog-grid { grid-template-columns: 1fr; }
+      .featured-article-body { padding: 2rem; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <!-- HERO -->
+  <div class="page-hero" style="padding-top:76px;">
+    <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1600&q=80');"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <span class="section-label">Insights & Stories</span>
+      <h1 class="section-title">SNT <strong>Blog</strong></h1>
+    </div>
+  </div>
+
+  <!-- BLOG CONTENT -->
+  <section>
+    <div class="container">
+
+      <!-- FEATURED ARTICLE -->
+      <div class="featured-article reveal">
+        <div class="featured-article-img">
+          <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=900&q=80" alt="Top Event Venues">
+          <div class="featured-badge">Featured</div>
+        </div>
+        <div class="featured-article-body">
+          <div class="blog-meta">
+            <span class="event-card-tag">Venues</span> &nbsp;
+            <i class="fa-regular fa-calendar"></i> April 20, 2026 &nbsp;&middot;&nbsp;
+            <i class="fa-regular fa-clock"></i> 7 min read
+          </div>
+          <div class="blog-card-title">Top Event Venues in Sri Lanka 2026: Your Complete Guide</div>
+          <p class="blog-card-excerpt">From breathtaking beachfront ballrooms in Galle to rooftop terraces in Colombo's skyline, we've curated the definitive list of Sri Lanka's most stunning event venues. Whether you're planning an intimate corporate retreat or a grand concert with thousands of attendees, this guide will help you choose with confidence.</p>
+          <a href="#" class="read-more">Read Full Article <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <!-- MAIN LAYOUT: GRID + SIDEBAR -->
+      <div class="blog-layout">
+
+        <!-- LEFT: BLOG CARDS -->
+        <div>
+          <!-- TOP BAR -->
+          <div class="blog-top-bar reveal">
+            <div>
+              <span class="section-label">All Articles</span>
+              <h2 class="section-title" style="font-size:2rem;margin-bottom:0;">Latest <strong>Stories</strong></h2>
+            </div>
+            <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;">
+              <div class="filter-tabs" style="margin-bottom:0;">
+                <button class="filter-tab active" data-filter="all">All</button>
+                <button class="filter-tab" data-filter="venues">Venues</button>
+                <button class="filter-tab" data-filter="planning">Planning</button>
+                <button class="filter-tab" data-filter="concerts">Concerts</button>
+                <button class="filter-tab" data-filter="corporate">Corporate</button>
+              </div>
+              <div class="search-bar" style="max-width:220px;">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Search articles...">
+              </div>
+            </div>
+          </div>
+
+          <div class="blog-grid">
+
+            <!-- Card 1 -->
+            <div class="blog-card reveal" data-category="planning">
+              <div class="blog-card-img-wrap">
+                <img class="blog-card-img" src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=700&q=80" alt="Planning Luxury Events">
+              </div>
+              <div class="blog-card-body">
+                <div class="blog-meta">
+                  <span class="event-card-tag">Planning</span> &nbsp;
+                  <i class="fa-regular fa-calendar"></i> Apr 14, 2026
+                </div>
+                <div class="blog-card-title">How to Plan a Luxury Corporate Event in Sri Lanka</div>
+                <p class="blog-card-excerpt">The art of crafting a world-class corporate experience starts long before the day itself. Here's our insider playbook for impeccable results.</p>
+                <a href="#" class="read-more">Read More <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="blog-card reveal reveal-delay-1" data-category="concerts">
+              <div class="blog-card-img-wrap">
+                <img class="blog-card-img" src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=700&q=80" alt="Outdoor Concert Locations">
+              </div>
+              <div class="blog-card-body">
+                <div class="blog-meta">
+                  <span class="event-card-tag">Concerts</span> &nbsp;
+                  <i class="fa-regular fa-calendar"></i> Apr 5, 2026
+                </div>
+                <div class="blog-card-title">Best Outdoor Concert Locations in Sri Lanka Right Now</div>
+                <p class="blog-card-excerpt">From beachside amphitheatres to tea estate terraces, we explore the most breathtaking outdoor stages in the country for 2026.</p>
+                <a href="#" class="read-more">Read More <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="blog-card reveal reveal-delay-2" data-category="corporate">
+              <div class="blog-card-img-wrap">
+                <img class="blog-card-img" src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=700&q=80" alt="Product Launch">
+              </div>
+              <div class="blog-card-body">
+                <div class="blog-meta">
+                  <span class="event-card-tag">Corporate</span> &nbsp;
+                  <i class="fa-regular fa-calendar"></i> Mar 28, 2026
+                </div>
+                <div class="blog-card-title">The Anatomy of a Memorable Product Launch Event</div>
+                <p class="blog-card-excerpt">What separates a forgettable product reveal from one that dominates headlines? We break down the five key elements that define impact.</p>
+                <a href="#" class="read-more">Read More <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="blog-card reveal" data-category="planning">
+              <div class="blog-card-img-wrap">
+                <img class="blog-card-img" src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=700&q=80" alt="Event Budget">
+              </div>
+              <div class="blog-card-body">
+                <div class="blog-meta">
+                  <span class="event-card-tag">Planning</span> &nbsp;
+                  <i class="fa-regular fa-calendar"></i> Mar 18, 2026
+                </div>
+                <div class="blog-card-title">How to Set a Realistic Event Budget Without Sacrificing Quality</div>
+                <p class="blog-card-excerpt">Smart budgeting isn't about cutting corners — it's about knowing where every rupee delivers the most impact. Here's how we do it at SNT.</p>
+                <a href="#" class="read-more">Read More <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="blog-card reveal reveal-delay-1" data-category="concerts">
+              <div class="blog-card-img-wrap">
+                <img class="blog-card-img" src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=700&q=80" alt="Stage Production">
+              </div>
+              <div class="blog-card-body">
+                <div class="blog-meta">
+                  <span class="event-card-tag">Concerts</span> &nbsp;
+                  <i class="fa-regular fa-calendar"></i> Mar 10, 2026
+                </div>
+                <div class="blog-card-title">Behind the Scenes: Building a World-Class Concert Stage</div>
+                <p class="blog-card-excerpt">Our production director takes you through the 72-hour marathon of rigging, testing, and tuning that goes into every SNT concert stage build.</p>
+                <a href="#" class="read-more">Read More <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="blog-card reveal reveal-delay-2" data-category="venues">
+              <div class="blog-card-img-wrap">
+                <img class="blog-card-img" src="https://images.unsplash.com/photo-1511578314322-379afb476865?w=700&q=80" alt="Venues Colombo">
+              </div>
+              <div class="blog-card-body">
+                <div class="blog-meta">
+                  <span class="event-card-tag">Venues</span> &nbsp;
+                  <i class="fa-regular fa-calendar"></i> Feb 28, 2026
+                </div>
+                <div class="blog-card-title">Inside Colombo's Most Exclusive Private Event Spaces</div>
+                <p class="blog-card-excerpt">Rooftop gardens, heritage villas, and private clubs — Colombo's hidden gems for events that demand something extraordinary and truly private.</p>
+                <a href="#" class="read-more">Read More <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+
+          </div><!-- /blog-grid -->
+
+          <div class="load-more-wrap reveal">
+            <a href="#" class="btn btn-dark">Load More Articles <i class="fa-solid fa-chevron-down"></i></a>
+          </div>
+        </div>
+
+        <!-- RIGHT: SIDEBAR -->
+        <div>
+
+          <!-- Search Widget -->
+          <div class="sidebar-widget reveal">
+            <div class="sidebar-widget-title">Search</div>
+            <div class="search-bar" style="max-width:100%;">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" placeholder="Search articles...">
+            </div>
+          </div>
+
+          <!-- Categories -->
+          <div class="sidebar-widget reveal">
+            <div class="sidebar-widget-title">Categories</div>
+            <ul class="category-list">
+              <li><a href="#">Event Planning <span>12</span></a></li>
+              <li><a href="#">Concert Production <span>8</span></a></li>
+              <li><a href="#">Corporate Events <span>9</span></a></li>
+              <li><a href="#">Artist Management <span>5</span></a></li>
+              <li><a href="#">Venues & Locations <span>7</span></a></li>
+              <li><a href="#">Industry Trends <span>4</span></a></li>
+            </ul>
+          </div>
+
+          <!-- Popular Posts -->
+          <div class="sidebar-widget reveal">
+            <div class="sidebar-widget-title">Popular Articles</div>
+            <div class="popular-post">
+              <img class="popular-post-img" src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=200&q=80" alt="Post">
+              <div>
+                <div class="popular-post-title">Best Outdoor Concert Locations in Sri Lanka</div>
+                <div class="popular-post-date"><i class="fa-regular fa-calendar"></i> Apr 5, 2026</div>
+              </div>
+            </div>
+            <div class="popular-post">
+              <img class="popular-post-img" src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=200&q=80" alt="Post">
+              <div>
+                <div class="popular-post-title">How to Plan a Luxury Corporate Event</div>
+                <div class="popular-post-date"><i class="fa-regular fa-calendar"></i> Apr 14, 2026</div>
+              </div>
+            </div>
+            <div class="popular-post">
+              <img class="popular-post-img" src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=200&q=80" alt="Post">
+              <div>
+                <div class="popular-post-title">Top Event Venues in Sri Lanka 2026</div>
+                <div class="popular-post-date"><i class="fa-regular fa-calendar"></i> Apr 20, 2026</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tags -->
+          <div class="sidebar-widget reveal">
+            <div class="sidebar-widget-title">Popular Tags</div>
+            <div class="tag-cloud">
+              <a href="#" class="tag-pill">Events</a>
+              <a href="#" class="tag-pill">Concerts</a>
+              <a href="#" class="tag-pill">Corporate</a>
+              <a href="#" class="tag-pill">Venues</a>
+              <a href="#" class="tag-pill">Artists</a>
+              <a href="#" class="tag-pill">Colombo</a>
+              <a href="#" class="tag-pill">Planning</a>
+              <a href="#" class="tag-pill">Luxury</a>
+              <a href="#" class="tag-pill">Sri Lanka</a>
+              <a href="#" class="tag-pill">Production</a>
+            </div>
+          </div>
+
+          <!-- Newsletter -->
+          <div class="sidebar-widget newsletter-widget reveal">
+            <div class="sidebar-widget-title">Newsletter</div>
+            <p>Get our latest articles and event updates delivered to your inbox every week.</p>
+            <input type="email" placeholder="Your email address">
+            <button>Subscribe Now</button>
+          </div>
+
+        </div><!-- /sidebar -->
+      </div><!-- /blog-layout -->
+    </div>
+  </section>
+
+  <!-- CTA STRIP -->
+  <section style="background:var(--navy);text-align:center;padding:5rem 3rem;">
+    <div class="reveal">
+      <span class="section-label" style="color:var(--gold-light);">Get In Touch</span>
+      <h2 class="section-title" style="color:var(--white);">Ready to Create Your <strong>Event?</strong></h2>
+      <p class="section-subtitle" style="color:rgba(255,255,255,0.6);margin:0 auto 2rem;">Let's turn your vision into an unforgettable experience. Our team is ready to help.</p>
+      <div style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;">
+        <a href="contact.html" class="btn btn-primary">Start Planning <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="portfolio.html" class="btn btn-outline">View Portfolio</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>window.SNT_PATH = '';</script>
+<script src="layout.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tickets | SNT Events</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ---- TICKETS LAYOUT ---- */
+    .tickets-layout {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    /* ---- EVENT CARD ---- */
+    .ticket-event-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 2rem;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      transition: all var(--transition);
+      position: relative;
+    }
+    .ticket-event-card:hover { box-shadow: var(--shadow-mid); transform: translateX(4px); }
+
+    .ticket-event-img-wrap {
+      position: relative;
+      overflow: hidden;
+      min-height: 220px;
+    }
+    .ticket-event-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+    .ticket-event-card:hover .ticket-event-img { transform: scale(1.05); }
+
+    .ticket-event-body {
+      padding: 1.75rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0;
+    }
+
+    .ticket-event-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: var(--gold-pale);
+      padding: 0.3rem 0.85rem;
+      border-radius: 50px;
+      margin-bottom: 0.65rem;
+      width: fit-content;
+    }
+
+    .ticket-event-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: var(--navy);
+      margin-bottom: 0.6rem;
+      line-height: 1.25;
+    }
+
+    .ticket-event-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      font-size: 0.82rem;
+      color: var(--mid-grey);
+      margin-bottom: 1.1rem;
+    }
+    .ticket-event-meta span { display: flex; align-items: center; gap: 0.35rem; }
+    .ticket-event-meta i { color: var(--gold); }
+
+    .ticket-tiers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+    .tier-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0.55rem 1.1rem;
+      border: 1.5px solid var(--cream);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      background: var(--white);
+      min-width: 90px;
+    }
+    .tier-badge:hover, .tier-badge.selected {
+      border-color: var(--gold);
+      background: var(--gold-pale);
+    }
+    .tier-name {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--mid-grey);
+      margin-bottom: 0.2rem;
+    }
+    .tier-price {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      color: var(--navy);
+      line-height: 1;
+    }
+    .sold-out { opacity: 0.4; cursor: not-allowed; }
+    .sold-out:hover { border-color: var(--cream); background: var(--white); }
+
+    /* ---- SIDEBAR ---- */
+    .sidebar-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      padding: 2rem;
+      position: sticky;
+      top: 100px;
+    }
+    .sidebar-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--navy);
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--cream);
+    }
+
+    /* ---- PAYMENT LOGOS ---- */
+    .payment-logos { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; margin: 0.75rem 0; }
+    .payment-logo {
+      background: var(--off-white);
+      border: 1.5px solid var(--cream);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 1rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      letter-spacing: 0.04em;
+      transition: all var(--transition-fast);
+    }
+    .payment-logo.clickable { cursor: pointer; }
+    .payment-logo.clickable:hover, .payment-logo.active {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: var(--gold-pale);
+    }
+
+    /* ---- E-TICKET PREVIEW ---- */
+    .eticket-preview {
+      background: var(--navy);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      color: var(--white);
+      margin-top: 1.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .eticket-preview::before {
+      content: '';
+      position: absolute;
+      top: -40%; right: -20%;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(184,150,46,0.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .eticket-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+    .eticket-event {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 400;
+      margin-bottom: 0.2rem;
+    }
+    .eticket-divider {
+      border: none;
+      border-top: 1px dashed rgba(255,255,255,0.2);
+      margin: 1rem 0;
+    }
+    .eticket-qr {
+      width: 68px; height: 68px;
+      background: var(--white);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .eticket-qr svg { width: 52px; height: 52px; }
+
+    /* ---- COUNTDOWN ---- */
+    .countdown-box {
+      background: var(--off-white);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-top: 0.75rem;
+      text-align: center;
+    }
+    .countdown-box p {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mid-grey);
+      margin-bottom: 0.75rem;
+    }
+    .countdown { justify-content: center; }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 1024px) {
+      .tickets-layout { grid-template-columns: 1fr; }
+      .sidebar-card { position: static; }
+    }
+    @media (max-width: 640px) {
+      .ticket-event-card { grid-template-columns: 1fr; }
+      .ticket-event-img-wrap { min-height: 200px; height: 200px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero" style="padding-top:76px; height:44vh;">
+    <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=1600&q=80');"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <span class="section-label">Secure Your Spot</span>
+      <h1 class="section-title">Event <strong>Tickets</strong></h1>
+    </div>
+  </div>
+
+  <!-- MAIN SECTION -->
+  <section style="background:var(--off-white);">
+    <div class="container">
+
+      <!-- HEADER + SEARCH + FILTER -->
+      <div class="reveal" style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;margin-bottom:3rem;">
+        <div>
+          <span class="section-label">Upcoming Events</span>
+          <h2 class="section-title" style="font-size:2.2rem;margin-bottom:0;">Buy <strong>Tickets</strong></h2>
+          <div class="gold-line" style="margin-top:0.75rem;"></div>
+        </div>
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;">
+          <div class="search-bar">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Search events...">
+          </div>
+          <div class="filter-tabs" style="margin:0;">
+            <button class="filter-tab active" data-filter="all">All</button>
+            <button class="filter-tab" data-filter="concert">Concerts</button>
+            <button class="filter-tab" data-filter="corporate">Corporate</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAYOUT: CARDS + SIDEBAR -->
+      <div class="tickets-layout">
+
+        <!-- EVENT LIST -->
+        <div>
+
+          <!-- EVENT 1: At The Lake -->
+          <div class="ticket-event-card reveal" data-category="concert">
+            <div class="ticket-event-img-wrap">
+              <img class="ticket-event-img" src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=600&q=80" alt="At The Lake">
+            </div>
+            <div class="ticket-event-body">
+              <span class="ticket-event-tag">Concert</span>
+              <div class="ticket-event-title">At The Lake Music Festival</div>
+              <div class="ticket-event-meta">
+                <span><i class="fa-regular fa-calendar"></i> Aug 16, 2026</span>
+                <span><i class="fa-regular fa-clock"></i> 4:00 PM — 11:00 PM</span>
+                <span><i class="fa-solid fa-location-dot"></i> Kandy Lake Club</span>
+              </div>
+              <div class="ticket-tiers">
+                <div class="tier-badge selected">
+                  <span class="tier-name">General</span>
+                  <span class="tier-price">LKR 3,500</span>
+                </div>
+                <div class="tier-badge">
+                  <span class="tier-name">VIP</span>
+                  <span class="tier-price">LKR 7,500</span>
+                </div>
+                <div class="tier-badge">
+                  <span class="tier-name">VVIP</span>
+                  <span class="tier-price">LKR 15,000</span>
+                </div>
+              </div>
+              <button class="btn btn-primary" data-modal="ticketModal" style="padding:0.65rem 1.4rem;font-size:0.8rem;width:fit-content;">
+                <i class="fa-solid fa-ticket"></i> Purchase Tickets
+              </button>
+            </div>
+          </div>
+
+          <!-- EVENT 2: Neon Night -->
+          <div class="ticket-event-card reveal reveal-delay-1" data-category="concert">
+            <div class="ticket-event-img-wrap">
+              <img class="ticket-event-img" src="https://images.unsplash.com/photo-1563841930606-67e2bce48b78?w=600&q=80" alt="Neon Night">
+            </div>
+            <div class="ticket-event-body">
+              <span class="ticket-event-tag">Electronic</span>
+              <div class="ticket-event-title">Neon Night — Outdoor Rave</div>
+              <div class="ticket-event-meta">
+                <span><i class="fa-regular fa-calendar"></i> Oct 18, 2026</span>
+                <span><i class="fa-regular fa-clock"></i> 6:00 PM — 2:00 AM</span>
+                <span><i class="fa-solid fa-location-dot"></i> Galle Face Green</span>
+              </div>
+              <div class="ticket-tiers">
+                <div class="tier-badge selected">
+                  <span class="tier-name">Early Bird</span>
+                  <span class="tier-price">LKR 4,500</span>
+                </div>
+                <div class="tier-badge">
+                  <span class="tier-name">Standard</span>
+                  <span class="tier-price">LKR 6,000</span>
+                </div>
+                <div class="tier-badge sold-out">
+                  <span class="tier-name">VIP</span>
+                  <span class="tier-price">Sold Out</span>
+                </div>
+              </div>
+              <button class="btn btn-primary" data-modal="ticketModal" style="padding:0.65rem 1.4rem;font-size:0.8rem;width:fit-content;">
+                <i class="fa-solid fa-ticket"></i> Purchase Tickets
+              </button>
+            </div>
+          </div>
+
+          <!-- EVENT 3: Lanka Business Summit -->
+          <div class="ticket-event-card reveal reveal-delay-2" data-category="corporate">
+            <div class="ticket-event-img-wrap">
+              <img class="ticket-event-img" src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=600&q=80" alt="Business Summit">
+            </div>
+            <div class="ticket-event-body">
+              <span class="ticket-event-tag">Corporate</span>
+              <div class="ticket-event-title">Lanka Business Summit 2026</div>
+              <div class="ticket-event-meta">
+                <span><i class="fa-regular fa-calendar"></i> Sep 12, 2026</span>
+                <span><i class="fa-regular fa-clock"></i> 8:00 AM — 6:00 PM</span>
+                <span><i class="fa-solid fa-location-dot"></i> Shangri-La Colombo</span>
+              </div>
+              <div class="ticket-tiers">
+                <div class="tier-badge selected">
+                  <span class="tier-name">Delegate</span>
+                  <span class="tier-price">LKR 18,000</span>
+                </div>
+                <div class="tier-badge">
+                  <span class="tier-name">Premium</span>
+                  <span class="tier-price">LKR 35,000</span>
+                </div>
+              </div>
+              <button class="btn btn-primary" data-modal="ticketModal" style="padding:0.65rem 1.4rem;font-size:0.8rem;width:fit-content;">
+                <i class="fa-solid fa-ticket"></i> Purchase Tickets
+              </button>
+            </div>
+          </div>
+
+          <!-- EVENT 4: Acoustic Night -->
+          <div class="ticket-event-card reveal reveal-delay-3" data-category="concert">
+            <div class="ticket-event-img-wrap">
+              <img class="ticket-event-img" src="https://images.unsplash.com/photo-1598387181032-a3103a2db5b3?w=600&q=80" alt="Acoustic Night">
+            </div>
+            <div class="ticket-event-body">
+              <span class="ticket-event-tag">Acoustic</span>
+              <div class="ticket-event-title">Golden Strings Acoustic Night</div>
+              <div class="ticket-event-meta">
+                <span><i class="fa-regular fa-calendar"></i> Nov 29, 2026</span>
+                <span><i class="fa-regular fa-clock"></i> 7:30 PM — 11:00 PM</span>
+                <span><i class="fa-solid fa-location-dot"></i> Cinnamon Grand Ballroom</span>
+              </div>
+              <div class="ticket-tiers">
+                <div class="tier-badge selected">
+                  <span class="tier-name">Standard</span>
+                  <span class="tier-price">LKR 6,500</span>
+                </div>
+                <div class="tier-badge">
+                  <span class="tier-name">Premium</span>
+                  <span class="tier-price">LKR 12,000</span>
+                </div>
+              </div>
+              <button class="btn btn-primary" data-modal="ticketModal" style="padding:0.65rem 1.4rem;font-size:0.8rem;width:fit-content;">
+                <i class="fa-solid fa-ticket"></i> Purchase Tickets
+              </button>
+            </div>
+          </div>
+
+        </div><!-- /event list -->
+
+        <!-- SIDEBAR -->
+        <div>
+          <div class="sidebar-card reveal">
+
+            <!-- Countdown -->
+            <div class="sidebar-title">Next Event Countdown</div>
+            <div class="countdown-box">
+              <p>At The Lake — Aug 16, 2026</p>
+              <div class="countdown" data-target-date="2026-08-16T16:00:00"></div>
+            </div>
+
+            <!-- Secure Payments -->
+            <div style="margin-top:2rem;">
+              <div class="sidebar-title">Secure Payments</div>
+              <p style="font-size:0.82rem;color:var(--mid-grey);margin-bottom:0.5rem;">All transactions are encrypted and secure.</p>
+              <div class="payment-logos">
+                <div class="payment-logo">PayHere</div>
+                <div class="payment-logo">KOKO</div>
+                <div class="payment-logo">Visa</div>
+                <div class="payment-logo">MC</div>
+              </div>
+            </div>
+
+            <!-- E-Ticket Preview -->
+            <div style="margin-top:2rem;">
+              <div class="sidebar-title">Your E-Ticket</div>
+              <p style="font-size:0.82rem;color:var(--mid-grey);margin-bottom:0;">After purchase, your QR e-ticket is delivered instantly to your email.</p>
+              <div class="eticket-preview">
+                <span class="eticket-label">SNT Events — e-Ticket</span>
+                <div class="eticket-event">At The Lake Music Festival</div>
+                <div style="font-size:0.76rem;opacity:0.5;margin-bottom:0;">Aug 16, 2026 &mdash; Kandy Lake Club</div>
+                <hr class="eticket-divider">
+                <div style="display:flex;align-items:center;gap:1rem;">
+                  <!-- Inline SVG QR — no external API, no load blocking -->
+                  <div class="eticket-qr">
+                    <svg viewBox="0 0 21 21" xmlns="http://www.w3.org/2000/svg" fill="#0d1b2a">
+                      <rect x="0" y="0" width="7" height="7"/><rect x="1" y="1" width="5" height="5" fill="white"/>
+                      <rect x="2" y="2" width="3" height="3"/>
+                      <rect x="14" y="0" width="7" height="7"/><rect x="15" y="1" width="5" height="5" fill="white"/>
+                      <rect x="16" y="2" width="3" height="3"/>
+                      <rect x="0" y="14" width="7" height="7"/><rect x="1" y="15" width="5" height="5" fill="white"/>
+                      <rect x="2" y="16" width="3" height="3"/>
+                      <rect x="9" y="0" width="1" height="1"/><rect x="11" y="0" width="1" height="1"/>
+                      <rect x="9" y="2" width="3" height="1"/><rect x="9" y="4" width="1" height="1"/>
+                      <rect x="11" y="3" width="1" height="2"/><rect x="13" y="0" width="1" height="2"/>
+                      <rect x="8" y="8" width="1" height="1"/><rect x="10" y="8" width="3" height="1"/>
+                      <rect x="14" y="8" width="1" height="1"/><rect x="16" y="8" width="2" height="1"/>
+                      <rect x="19" y="8" width="2" height="1"/><rect x="8" y="9" width="2" height="1"/>
+                      <rect x="11" y="9" width="1" height="1"/><rect x="13" y="9" width="2" height="2"/>
+                      <rect x="17" y="9" width="1" height="1"/><rect x="19" y="10" width="2" height="1"/>
+                      <rect x="8" y="11" width="3" height="1"/><rect x="12" y="11" width="1" height="1"/>
+                      <rect x="15" y="11" width="2" height="1"/><rect x="18" y="11" width="1" height="2"/>
+                      <rect x="8" y="13" width="1" height="1"/><rect x="10" y="12" width="2" height="2"/>
+                      <rect x="13" y="13" width="2" height="1"/><rect x="16" y="13" width="1" height="1"/>
+                      <rect x="8" y="14" width="3" height="1"/><rect x="12" y="14" width="1" height="1"/>
+                      <rect x="14" y="14" width="2" height="1"/><rect x="17" y="14" width="1" height="1"/>
+                      <rect x="19" y="13" width="2" height="2"/><rect x="8" y="16" width="1" height="2"/>
+                      <rect x="10" y="16" width="2" height="1"/><rect x="13" y="16" width="1" height="1"/>
+                      <rect x="15" y="15" width="1" height="2"/><rect x="17" y="16" width="1" height="1"/>
+                      <rect x="9" y="18" width="2" height="1"/><rect x="12" y="17" width="1" height="2"/>
+                      <rect x="14" y="18" width="2" height="1"/><rect x="17" y="18" width="1" height="1"/>
+                      <rect x="19" y="16" width="1" height="1"/><rect x="20" y="18" width="1" height="1"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div style="font-size:0.72rem;opacity:0.45;margin-bottom:0.2rem;">Ticket ID</div>
+                    <div style="font-family:var(--font-display);font-size:1rem;color:var(--gold-light);">SNT-ATL-001</div>
+                    <div style="font-size:0.7rem;opacity:0.4;margin-top:0.15rem;">General Admission</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /sidebar-card -->
+        </div><!-- /sidebar -->
+      </div><!-- /tickets-layout -->
+    </div>
+  </section>
+
+  <!-- TICKET PURCHASE MODAL -->
+  <div id="ticketModal" class="modal-overlay">
+    <div class="modal" style="max-width:520px;">
+      <button class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+      <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;">
+        <div style="width:40px;height:40px;background:var(--gold-pale);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);">
+          <i class="fa-solid fa-ticket"></i>
+        </div>
+        <div>
+          <div style="font-size:0.68rem;color:var(--mid-grey);letter-spacing:0.12em;text-transform:uppercase;">Purchase</div>
+          <div style="font-family:var(--font-display);font-size:1.25rem;color:var(--navy);">Secure Your Ticket</div>
+        </div>
+      </div>
+      <div class="gold-line"></div>
+      <form class="snt-form" style="margin-top:1.5rem;">
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input type="text" placeholder="First name" required></div>
+          <div class="form-group"><label>Last Name</label><input type="text" placeholder="Last name" required></div>
+        </div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="your@email.com" required></div>
+        <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+94 7x xxx xxxx" required></div>
+        <div class="form-row">
+          <div class="form-group"><label>Ticket Type</label>
+            <select>
+              <option>General — LKR 3,500</option>
+              <option>VIP — LKR 7,500</option>
+              <option>VVIP — LKR 15,000</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Quantity</label>
+            <select>
+              <option>1 Ticket</option>
+              <option>2 Tickets</option>
+              <option>3 Tickets</option>
+              <option>4 Tickets</option>
+            </select>
+          </div>
+        </div>
+        <div style="background:var(--off-white);border-radius:var(--radius-md);padding:1rem 1.25rem;margin-bottom:1.25rem;">
+          <div style="display:flex;justify-content:space-between;font-size:0.85rem;color:var(--mid-grey);margin-bottom:0.4rem;"><span>Subtotal</span><span>LKR 3,500</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:0.85rem;color:var(--mid-grey);margin-bottom:0.4rem;"><span>Service Fee</span><span>LKR 175</span></div>
+          <div style="display:flex;justify-content:space-between;font-weight:600;color:var(--navy);border-top:1px solid var(--cream);padding-top:0.5rem;margin-top:0.4rem;"><span>Total</span><span>LKR 3,675</span></div>
+        </div>
+        <div style="margin-bottom:1.25rem;">
+          <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--mid-grey);margin-bottom:0.75rem;">Payment Method</div>
+          <div class="payment-logos">
+            <div class="payment-logo clickable active">PayHere</div>
+            <div class="payment-logo clickable">KOKO</div>
+            <div class="payment-logo clickable">Visa / MC</div>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;font-size:0.88rem;padding:1rem;">
+          <i class="fa-solid fa-lock"></i> Confirm &amp; Pay Securely
+        </button>
+        <p style="text-align:center;font-size:0.75rem;color:var(--mid-grey);margin-top:0.75rem;">
+          <i class="fa-solid fa-shield-halved" style="color:var(--gold);"></i>
+          256-bit SSL encrypted. E-ticket delivered to your email instantly.
+        </p>
+      </form>
+    </div>
+  </div>
+
+</main>
+
+<script>window.SNT_PATH = '';</script>
+<script src="layout.js"></script>
+<script src="main.js"></script>
+<script>
+  // Tier badge selection
+  document.querySelectorAll('.ticket-tiers').forEach(group => {
+    group.querySelectorAll('.tier-badge:not(.sold-out)').forEach(badge => {
+      badge.addEventListener('click', () => {
+        group.querySelectorAll('.tier-badge').forEach(b => b.classList.remove('selected'));
+        badge.classList.add('selected');
+      });
+    });
+  });
+
+  // Payment method selection
+  document.querySelectorAll('.payment-logo.clickable').forEach(logo => {
+    logo.addEventListener('click', () => {
+      document.querySelectorAll('.payment-logo.clickable').forEach(l => l.classList.remove('active'));
+      logo.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>

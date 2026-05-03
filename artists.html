@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artist Management | SNT Events</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .artists-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+    .mgmt-features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2rem; }
+    .mgmt-feature {
+      padding: 2rem;
+      border: 1px solid var(--cream);
+      border-radius: var(--radius-lg);
+      transition: all var(--transition);
+    }
+    .mgmt-feature:hover { border-color: var(--gold); box-shadow: var(--shadow-soft); }
+    .mgmt-feature i { font-size: 1.5rem; color: var(--gold); display: block; margin-bottom: 1rem; }
+    .mgmt-feature-title { font-family: var(--font-display); font-size: 1.1rem; color: var(--navy); margin-bottom: 0.5rem; }
+    .mgmt-feature-desc { font-size: 0.85rem; color: var(--mid-grey); line-height: 1.7; }
+    /* Modal form styles */
+    .book-form .form-group { margin-bottom: 1rem; }
+    @media (max-width: 1024px) { .artists-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 768px) {
+      .mgmt-features { grid-template-columns: 1fr; }
+      .artists-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) { .artists-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<main>
+  <div class="page-hero" style="padding-top:76px;">
+    <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=1600&q=80');"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <span class="section-label">Representation & Booking</span>
+      <h1 class="section-title">Artist <strong>Management</strong></h1>
+    </div>
+  </div>
+
+  <!-- MANAGEMENT INTRO -->
+  <section>
+    <div class="container">
+      <div class="reveal" style="text-align:center;max-width:700px;margin:0 auto 4rem;">
+        <span class="section-label">Our Artist Division</span>
+        <h2 class="section-title">Empowering Sri Lanka's <strong>Finest Talent</strong></h2>
+        <div class="gold-line" style="margin:1rem auto;"></div>
+        <p class="section-subtitle" style="margin:0 auto;">SNT Events manages and represents the country's most sought-after artists, providing everything they need to grow, perform, and thrive in the modern music industry.</p>
+      </div>
+      <div class="mgmt-features">
+        <div class="mgmt-feature reveal">
+          <i class="fa-solid fa-calendar-days"></i>
+          <div class="mgmt-feature-title">Booking & Scheduling</div>
+          <p class="mgmt-feature-desc">Comprehensive diary management, contract negotiation, and performance bookings for corporate and concert events.</p>
+        </div>
+        <div class="mgmt-feature reveal reveal-delay-1">
+          <i class="fa-solid fa-bullhorn"></i>
+          <div class="mgmt-feature-title">PR & Media Strategy</div>
+          <p class="mgmt-feature-desc">Targeted press campaigns, social media management, and media relations to build a powerful public profile.</p>
+        </div>
+        <div class="mgmt-feature reveal reveal-delay-2">
+          <i class="fa-solid fa-handshake-simple"></i>
+          <div class="mgmt-feature-title">Brand Partnerships</div>
+          <p class="mgmt-feature-desc">Connecting artists with premium brand endorsement deals that align with their image and values.</p>
+        </div>
+        <div class="mgmt-feature reveal">
+          <i class="fa-solid fa-plane"></i>
+          <div class="mgmt-feature-title">Tour Management</div>
+          <p class="mgmt-feature-desc">End-to-end tour planning including logistics, riders, hospitality, and on-the-road support for local and international tours.</p>
+        </div>
+        <div class="mgmt-feature reveal reveal-delay-1">
+          <i class="fa-solid fa-music"></i>
+          <div class="mgmt-feature-title">Music Production Links</div>
+          <p class="mgmt-feature-desc">Access to a curated network of top studios, producers, and collaborators to support original music creation.</p>
+        </div>
+        <div class="mgmt-feature reveal reveal-delay-2">
+          <i class="fa-solid fa-chart-bar"></i>
+          <div class="mgmt-feature-title">Career Strategy</div>
+          <p class="mgmt-feature-desc">Long-term career planning, personal branding, merchandise development, and audience growth strategies.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTISTS ROSTER -->
+  <section style="background:var(--off-white);">
+    <div class="container">
+      <div class="reveal" style="text-align:center;margin-bottom:3rem;">
+        <span class="section-label">Our Roster</span>
+        <h2 class="section-title">Featured <strong>Artists</strong></h2>
+        <div class="gold-line" style="margin:1rem auto;"></div>
+        <p class="section-subtitle" style="margin:0 auto;">Book any of our represented artists for your corporate event, concert, or private function.</p>
+      </div>
+      <div class="artists-grid">
+        <div class="artist-card reveal">
+          <div class="artist-img-wrap">
+            <img class="artist-img" src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=600&q=80" alt="Artist">
+            <div class="artist-overlay">
+              <button class="btn btn-primary" style="padding:0.6rem 1.4rem;font-size:0.78rem;" data-modal="bookModal">Book Now</button>
+            </div>
+          </div>
+          <div class="artist-body">
+            <div class="artist-name">Akira Silva</div>
+            <div class="artist-genre">Pop / R&amp;B</div>
+            <div class="artist-social">
+              <a href="#"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#"><i class="fa-brands fa-spotify"></i></a>
+              <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="artist-card reveal reveal-delay-1">
+          <div class="artist-img-wrap">
+            <img class="artist-img" src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600&q=80" alt="Artist">
+            <div class="artist-overlay">
+              <button class="btn btn-primary" style="padding:0.6rem 1.4rem;font-size:0.78rem;" data-modal="bookModal">Book Now</button>
+            </div>
+          </div>
+          <div class="artist-body">
+            <div class="artist-name">Rayan Mendis</div>
+            <div class="artist-genre">Electronic / House</div>
+            <div class="artist-social">
+              <a href="#"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#"><i class="fa-brands fa-soundcloud"></i></a>
+              <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="artist-card reveal reveal-delay-2">
+          <div class="artist-img-wrap">
+            <img class="artist-img" src="https://images.unsplash.com/photo-1598387181032-a3103a2db5b3?w=600&q=80" alt="Artist">
+            <div class="artist-overlay">
+              <button class="btn btn-primary" style="padding:0.6rem 1.4rem;font-size:0.78rem;" data-modal="bookModal">Book Now</button>
+            </div>
+          </div>
+          <div class="artist-body">
+            <div class="artist-name">Nyla Rasheed</div>
+            <div class="artist-genre">Jazz / Acoustic</div>
+            <div class="artist-social">
+              <a href="#"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#"><i class="fa-brands fa-spotify"></i></a>
+              <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="artist-card reveal reveal-delay-3">
+          <div class="artist-img-wrap">
+            <img class="artist-img" src="https://images.unsplash.com/photo-1601643157091-ce5c665179ab?w=600&q=80" alt="Artist">
+            <div class="artist-overlay">
+              <button class="btn btn-primary" style="padding:0.6rem 1.4rem;font-size:0.78rem;" data-modal="bookModal">Book Now</button>
+            </div>
+          </div>
+          <div class="artist-body">
+            <div class="artist-name">Kasun Perera</div>
+            <div class="artist-genre">Rock / Indie</div>
+            <div class="artist-social">
+              <a href="#"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#"><i class="fa-brands fa-spotify"></i></a>
+              <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOK ARTIST MODAL -->
+  <div id="bookModal" class="modal-overlay">
+    <div class="modal">
+      <button class="modal-close" onclick="document.getElementById('bookModal').classList.remove('open')"><i class="fa-solid fa-xmark"></i></button>
+      <span class="section-label">Artist Booking</span>
+      <h3 style="font-family:var(--font-display);font-size:1.6rem;font-weight:300;color:var(--navy);margin-bottom:0.5rem;">Book an <strong>Artist</strong></h3>
+      <div class="gold-line"></div>
+      <form class="snt-form book-form">
+        <div class="form-group"><label>Your Name</label><input type="text" placeholder="Full name" required></div>
+        <div class="form-group"><label>Company / Organisation</label><input type="text" placeholder="Company name"></div>
+        <div class="form-row">
+          <div class="form-group"><label>Event Date</label><input type="date" required></div>
+          <div class="form-group"><label>Event Type</label>
+            <select>
+              <option>Corporate Event</option>
+              <option>Private Party</option>
+              <option>Concert</option>
+              <option>Wedding</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label>Artist Preference</label>
+          <select>
+            <option>Akira Silva</option>
+            <option>Rayan Mendis</option>
+            <option>Nyla Rasheed</option>
+            <option>Kasun Perera</option>
+            <option>Open to Recommendation</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Additional Notes</label><textarea placeholder="Venue, duration, budget, special requirements..."></textarea></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Submit Booking Request <i class="fa-solid fa-paper-plane"></i></button>
+      </form>
+    </div>
+  </div>
+</main>
+<script>window.SNT_PATH = '';</script>
+<script src="layout.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

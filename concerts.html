@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Concerts & Live Shows | SNT Events</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .concert-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; min-height: 640px; }
+    .concert-left {
+      background: var(--navy);
+      padding: 5rem 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .concert-left .section-title { color: var(--white); }
+    .concert-left .section-subtitle { color: rgba(255,255,255,0.65); }
+    .concert-right { position: relative; overflow: hidden; }
+    .concert-right img { width: 100%; height: 100%; object-fit: cover; }
+    .concert-specs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .spec-item {
+      padding: 1.5rem;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-md);
+      background: rgba(255,255,255,0.04);
+    }
+    .spec-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 300;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+    .spec-label { font-size: 0.8rem; color: rgba(255,255,255,0.5); }
+    .concerts-upcoming { background: var(--off-white); }
+    .concerts-upcoming .event-card { background: var(--white); }
+    .tech-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2rem; }
+    .tech-item {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      transition: all var(--transition);
+    }
+    .tech-item:hover { transform: translateY(-4px); box-shadow: var(--shadow-mid); }
+    .tech-item i { font-size: 2rem; color: var(--gold); display: block; margin-bottom: 1rem; }
+    .tech-item-title { font-family: var(--font-display); font-size: 1.1rem; color: var(--navy); margin-bottom: 0.4rem; }
+    .tech-item-desc { font-size: 0.83rem; color: var(--mid-grey); line-height: 1.6; }
+    @media (max-width: 768px) {
+      .concert-grid { grid-template-columns: 1fr; }
+      .concert-left { padding: 3rem 1.5rem; }
+      .concert-specs { grid-template-columns: 1fr 1fr; }
+      .tech-list { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .tech-list { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="page-hero" style="padding-top:76px;">
+    <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=1600&q=80');"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <span class="section-label">Live Experiences</span>
+      <h1 class="section-title">Concerts <strong>&amp; Live Shows</strong></h1>
+    </div>
+  </div>
+
+  <!-- INTRO GRID -->
+  <div class="concert-grid">
+    <div class="concert-left">
+      <span class="section-label">Why SNT Concerts</span>
+      <h2 class="section-title">Spectacular Shows, <strong>Flawless Execution</strong></h2>
+      <div class="gold-line"></div>
+      <p class="section-subtitle" style="margin-bottom:0;">We've produced some of Sri Lanka's biggest and most celebrated concerts. Our team combines technical expertise with creative vision to deliver live shows that become legends.</p>
+      <div class="concert-specs">
+        <div class="spec-item"><span class="spec-num">120+</span><span class="spec-label">Concerts Produced</span></div>
+        <div class="spec-item"><span class="spec-num">20K+</span><span class="spec-label">Largest Attendance</span></div>
+        <div class="spec-item"><span class="spec-num">40+</span><span class="spec-label">Artists Managed</span></div>
+        <div class="spec-item"><span class="spec-num">15+</span><span class="spec-label">Venues Partnered</span></div>
+      </div>
+      <div style="margin-top:2rem;">
+        <a href="contact.html" class="btn btn-primary">Book an Artist <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="concert-right">
+      <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=900&q=80" alt="Concert">
+    </div>
+  </div>
+
+  <!-- UPCOMING CONCERTS -->
+  <section class="concerts-upcoming">
+    <div class="container">
+      <div class="reveal" style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:3rem;flex-wrap:wrap;gap:1rem;">
+        <div>
+          <span class="section-label">Coming Soon</span>
+          <h2 class="section-title">Upcoming <strong>Concerts</strong></h2>
+          <div class="gold-line"></div>
+        </div>
+        <a href="tickets.html" class="btn btn-dark">All Tickets</a>
+      </div>
+      <div class="grid-3">
+        <div class="event-card reveal reveal-delay-1">
+          <div class="event-card-img-wrap">
+            <img class="event-card-img" src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=800&q=80" alt="At The Lake">
+          </div>
+          <div class="event-card-body">
+            <span class="event-card-tag">Outdoor</span>
+            <div class="event-card-title">At The Lake Music Festival</div>
+            <div class="event-card-meta">
+              <span><i class="fa-regular fa-calendar"></i> Aug 16, 2026</span>
+              <span><i class="fa-solid fa-location-dot"></i> Kandy Lake Club</span>
+            </div>
+            <div style="font-size:0.85rem;color:var(--mid-grey);margin-bottom:1rem;">2,000+ capacity lakeside festival featuring 12 acts across two stages.</div>
+            <div class="event-card-footer">
+              <div class="event-price">LKR 3,500 <small>from</small></div>
+              <a href="tickets.html" class="btn btn-primary" style="padding:0.55rem 1.25rem;font-size:0.75rem;">Get Tickets</a>
+            </div>
+          </div>
+        </div>
+        <div class="event-card reveal reveal-delay-2">
+          <div class="event-card-img-wrap">
+            <img class="event-card-img" src="https://images.unsplash.com/photo-1563841930606-67e2bce48b78?w=800&q=80" alt="Neon Night">
+          </div>
+          <div class="event-card-body">
+            <span class="event-card-tag">Electronic</span>
+            <div class="event-card-title">Neon Night — Outdoor Rave</div>
+            <div class="event-card-meta">
+              <span><i class="fa-regular fa-calendar"></i> Oct 18, 2026</span>
+              <span><i class="fa-solid fa-location-dot"></i> Galle Face Green</span>
+            </div>
+            <div style="font-size:0.85rem;color:var(--mid-grey);margin-bottom:1rem;">5,000 capacity oceanfront rave with international and local DJs.</div>
+            <div class="event-card-footer">
+              <div class="event-price">LKR 4,500 <small>from</small></div>
+              <a href="tickets.html" class="btn btn-primary" style="padding:0.55rem 1.25rem;font-size:0.75rem;">Get Tickets</a>
+            </div>
+          </div>
+        </div>
+        <div class="event-card reveal reveal-delay-3">
+          <div class="event-card-img-wrap">
+            <img class="event-card-img" src="https://images.unsplash.com/photo-1598387181032-a3103a2db5b3?w=800&q=80" alt="Acoustic Night">
+          </div>
+          <div class="event-card-body">
+            <span class="event-card-tag">Acoustic</span>
+            <div class="event-card-title">Golden Strings Acoustic Night</div>
+            <div class="event-card-meta">
+              <span><i class="fa-regular fa-calendar"></i> Nov 29, 2026</span>
+              <span><i class="fa-solid fa-location-dot"></i> Cinnamon Grand</span>
+            </div>
+            <div style="font-size:0.85rem;color:var(--mid-grey);margin-bottom:1rem;">An intimate evening of acoustic performances in a luxury ballroom setting.</div>
+            <div class="event-card-footer">
+              <div class="event-price">LKR 6,500 <small>from</small></div>
+              <a href="tickets.html" class="btn btn-primary" style="padding:0.55rem 1.25rem;font-size:0.75rem;">Get Tickets</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECHNICAL CAPABILITIES -->
+  <section>
+    <div class="container">
+      <div class="reveal" style="text-align:center;margin-bottom:3rem;">
+        <span class="section-label">Our Capabilities</span>
+        <h2 class="section-title">World-Class <strong>Production</strong></h2>
+        <div class="gold-line" style="margin:1rem auto;"></div>
+        <p class="section-subtitle" style="margin:0 auto;">We deploy state-of-the-art equipment and a seasoned production crew at every event.</p>
+      </div>
+      <div class="tech-list">
+        <div class="tech-item reveal"><i class="fa-solid fa-volume-high"></i><div class="tech-item-title">Line Array Sound</div><p class="tech-item-desc">Professional-grade line array systems tuned by certified audio engineers for perfect coverage.</p></div>
+        <div class="tech-item reveal reveal-delay-1"><i class="fa-solid fa-lightbulb"></i><div class="tech-item-title">Cinematic Lighting</div><p class="tech-item-desc">Moving heads, LED walls, and custom rigs that transform any venue into a visual spectacle.</p></div>
+        <div class="tech-item reveal reveal-delay-2"><i class="fa-solid fa-tv"></i><div class="tech-item-title">LED Video Walls</div><p class="tech-item-desc">High-resolution LED panels and IMAG screens ensuring every seat has a premium view.</p></div>
+        <div class="tech-item reveal reveal-delay-3"><i class="fa-solid fa-fire"></i><div class="tech-item-title">Pyrotechnics</div><p class="tech-item-desc">Licensed pyrotechnic effects, confetti cannons, and CO2 jets for maximum impact moments.</p></div>
+        <div class="tech-item reveal"><i class="fa-solid fa-camera"></i><div class="tech-item-title">Photo & Video</div><p class="tech-item-desc">Multi-camera production with live switching, highlight reels, and broadcast-quality output.</p></div>
+        <div class="tech-item reveal reveal-delay-1"><i class="fa-solid fa-wifi"></i><div class="tech-item-title">Live Streaming</div><p class="tech-item-desc">Seamless hybrid event streaming to global audiences across all major platforms.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script>window.SNT_PATH = '';</script>
+<script src="layout.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

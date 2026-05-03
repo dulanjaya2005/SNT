@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corporate Events | SNT Events</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .highlight-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 2rem;
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+      border-top: 3px solid transparent;
+      transition: all var(--transition);
+    }
+    .highlight-card:hover {
+      border-top-color: var(--gold);
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-mid);
+    }
+    .highlight-icon {
+      width: 64px; height: 64px;
+      background: var(--gold-pale);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold);
+      font-size: 1.4rem;
+      margin: 0 auto 1.25rem;
+    }
+    .highlight-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--navy);
+      margin-bottom: 0.6rem;
+    }
+    .highlight-desc { font-size: 0.88rem; color: var(--mid-grey); line-height: 1.7; }
+    .gallery-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .gallery-img {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      height: 220px;
+    }
+    .gallery-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .gallery-img:hover img { transform: scale(1.08); }
+    @media (max-width: 768px) {
+      .highlights-grid { grid-template-columns: 1fr; }
+      .gallery-4 { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="page-hero" style="padding-top:76px;">
+    <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=1600&q=80');"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <span class="section-label">Premium Service</span>
+      <h1 class="section-title">Corporate <strong>Events</strong></h1>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <section>
+    <div class="container">
+      <div class="reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;">
+        <div>
+          <span class="section-label">Excellence in Every Detail</span>
+          <h2 class="section-title">Events That Represent <strong>Your Brand</strong></h2>
+          <div class="gold-line"></div>
+          <p style="color:var(--mid-grey);line-height:1.8;margin-bottom:1.5rem;">At SNT Events, we understand that a corporate event is a direct reflection of your brand's values. We design and execute events that communicate professionalism, creativity, and excellence to every attendee — whether it's 50 or 5,000 people.</p>
+          <p style="color:var(--mid-grey);line-height:1.8;margin-bottom:2rem;">Our dedicated corporate team handles everything: venue scouting, catering, AV production, décor, guest management, and post-event reporting.</p>
+          <a href="contact.html" class="btn btn-primary">Request a Proposal <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div style="border-radius:var(--radius-xl);overflow:hidden;height:460px;">
+          <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=900&q=80" alt="Corporate event" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENT TYPES -->
+  <section style="background:var(--off-white);">
+    <div class="container">
+      <div class="reveal" style="text-align:center;margin-bottom:3rem;">
+        <span class="section-label">Specialisations</span>
+        <h2 class="section-title">What We <strong>Specialise In</strong></h2>
+        <div class="gold-line" style="margin:1rem auto;"></div>
+      </div>
+      <div class="highlights-grid">
+        <div class="highlight-card reveal reveal-delay-1">
+          <div class="highlight-icon"><i class="fa-solid fa-users-rectangle"></i></div>
+          <div class="highlight-title">Conferences & Summits</div>
+          <p class="highlight-desc">Multi-day professional conferences with keynote stages, breakout rooms, live streaming, and full hospitality management.</p>
+        </div>
+        <div class="highlight-card reveal reveal-delay-2">
+          <div class="highlight-icon"><i class="fa-solid fa-rocket"></i></div>
+          <div class="highlight-title">Product Launches</div>
+          <p class="highlight-desc">Cinematic product reveals designed to generate buzz, media coverage, and lasting brand recall.</p>
+        </div>
+        <div class="highlight-card reveal reveal-delay-3">
+          <div class="highlight-icon"><i class="fa-solid fa-trophy"></i></div>
+          <div class="highlight-title">Award Galas</div>
+          <p class="highlight-desc">Black-tie gala dinners and award ceremonies with elegant décor, entertainment, and seamless ceremony flow.</p>
+        </div>
+        <div class="highlight-card reveal reveal-delay-1">
+          <div class="highlight-icon"><i class="fa-solid fa-handshake"></i></div>
+          <div class="highlight-title">Brand Activations</div>
+          <p class="highlight-desc">Immersive brand experiences that engage your audience emotionally and drive measurable results.</p>
+        </div>
+        <div class="highlight-card reveal reveal-delay-2">
+          <div class="highlight-icon"><i class="fa-solid fa-campground"></i></div>
+          <div class="highlight-title">Corporate Retreats</div>
+          <p class="highlight-desc">Strategically designed team retreats that blend professional development with unforgettable experiences.</p>
+        </div>
+        <div class="highlight-card reveal reveal-delay-3">
+          <div class="highlight-icon"><i class="fa-solid fa-chart-line"></i></div>
+          <div class="highlight-title">Exhibition Booths</div>
+          <p class="highlight-desc">Custom-designed exhibition and trade show stands that command attention and convert visitors to leads.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section>
+    <div class="container">
+      <div class="reveal" style="margin-bottom:2.5rem;">
+        <span class="section-label">Our Work</span>
+        <h2 class="section-title">Corporate Event <strong>Gallery</strong></h2>
+        <div class="gold-line"></div>
+      </div>
+      <div class="gallery-4 reveal">
+        <div class="gallery-img"><img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=600&q=80" alt="Conference"></div>
+        <div class="gallery-img"><img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=600&q=80" alt="Gala"></div>
+        <div class="gallery-img"><img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=600&q=80" alt="Awards"></div>
+        <div class="gallery-img"><img src="https://images.unsplash.com/photo-1511578314322-379afb476865?w=600&q=80" alt="Corporate"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="background:var(--navy);text-align:center;padding:5rem 3rem;">
+    <div class="reveal">
+      <h2 class="section-title" style="color:var(--white);">Ready to Plan Your <strong>Next Event?</strong></h2>
+      <p class="section-subtitle" style="color:rgba(255,255,255,0.6);margin:0 auto 2rem;">Our corporate event consultants are ready to create something extraordinary for your brand.</p>
+      <div style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;">
+        <a href="contact.html" class="btn btn-primary">Get a Free Quote</a>
+        <a href="portfolio.html" class="btn btn-outline">View Portfolio</a>
+      </div>
+    </div>
+  </section>
+</main>
+<script>window.SNT_PATH = '';</script>
+<script src="layout.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

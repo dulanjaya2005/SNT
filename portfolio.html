@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | SNT Events</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .portfolio-hero-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      grid-template-rows: 340px 220px;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .portfolio-hero-img {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+    }
+    .portfolio-hero-img:first-child { grid-row: 1 / 3; }
+    .portfolio-hero-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .portfolio-hero-img:hover img { transform: scale(1.06); }
+    .portfolio-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(13,27,42,0.8) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity var(--transition);
+      display: flex;
+      align-items: flex-end;
+      padding: 1.5rem;
+    }
+    .portfolio-hero-img:hover .portfolio-hero-overlay { opacity: 1; }
+    .portfolio-hero-overlay span { color: var(--white); font-size: 0.9rem; font-weight: 500; }
+    .results-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+    .result-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      transition: all var(--transition);
+    }
+    .result-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-mid); }
+    .result-card-img { height: 200px; overflow: hidden; }
+    .result-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .result-card:hover .result-card-img img { transform: scale(1.08); }
+    .result-card-body { padding: 1.5rem; }
+    .result-card-title { font-family: var(--font-display); font-size: 1.1rem; color: var(--navy); margin-bottom: 0.4rem; }
+    .result-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--gold-pale);
+      color: var(--gold);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+      border-radius: 50px;
+      margin-bottom: 0.75rem;
+    }
+    .result-stat { font-size: 0.82rem; color: var(--mid-grey); display: flex; align-items: center; gap: 0.4rem; }
+    .result-stat i { color: var(--gold); }
+    .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .video-thumb {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      height: 280px;
+      cursor: pointer;
+    }
+    .video-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .video-thumb:hover img { transform: scale(1.05); }
+    .video-play {
+      position: absolute;
+      inset: 0;
+      background: rgba(13,27,42,0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition);
+    }
+    .video-thumb:hover .video-play { background: rgba(13,27,42,0.3); }
+    .play-btn {
+      width: 64px; height: 64px;
+      background: rgba(255,255,255,0.92);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--navy);
+      font-size: 1.2rem;
+      transition: transform var(--transition), box-shadow var(--transition);
+      padding-left: 4px;
+    }
+    .video-thumb:hover .play-btn { transform: scale(1.1); box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+    .video-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 1.5rem;
+      background: linear-gradient(to top, rgba(13,27,42,0.9) 0%, transparent 100%);
+      color: var(--white);
+    }
+    .video-caption-title { font-family: var(--font-display); font-size: 1.2rem; font-weight: 400; margin-bottom: 0.2rem; }
+    .video-caption-sub { font-size: 0.78rem; opacity: 0.7; }
+    @media (max-width: 1024px) { .results-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 768px) {
+      .portfolio-hero-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+      .portfolio-hero-img:first-child { grid-row: auto; height: 300px; }
+      .video-grid { grid-template-columns: 1fr; }
+      .results-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) { .results-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<main>
+  <div class="page-hero" style="padding-top:76px;">
+    <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1600&q=80');"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <span class="section-label">Our Work</span>
+      <h1 class="section-title">Event <strong>Portfolio</strong></h1>
+    </div>
+  </div>
+
+  <!-- GALLERY -->
+  <section>
+    <div class="container">
+      <div class="reveal" style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2.5rem;flex-wrap:wrap;gap:1rem;">
+        <div>
+          <span class="section-label">Gallery</span>
+          <h2 class="section-title">Moments We've <strong>Crafted</strong></h2>
+          <div class="gold-line"></div>
+        </div>
+        <div class="filter-tabs">
+          <button class="filter-tab active" data-filter="all">All Events</button>
+          <button class="filter-tab" data-filter="concert">Concerts</button>
+          <button class="filter-tab" data-filter="corporate">Corporate</button>
+          <button class="filter-tab" data-filter="private">Private</button>
+        </div>
+      </div>
+
+      <div class="masonry-gallery reveal">
+        <div class="masonry-item" data-category="concert">
+          <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=600&q=80" alt="Concert">
+          <div class="masonry-overlay"><span class="masonry-caption">At The Lake — 2,000+ Guests</span></div>
+        </div>
+        <div class="masonry-item" data-category="corporate">
+          <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=600&q=80" alt="Corporate">
+          <div class="masonry-overlay"><span class="masonry-caption">Corporate Summit — 35 Brands</span></div>
+        </div>
+        <div class="masonry-item" data-category="concert">
+          <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=600&q=80" alt="Concert">
+          <div class="masonry-overlay"><span class="masonry-caption">Neon Night — 5,000 Crowd</span></div>
+        </div>
+        <div class="masonry-item" data-category="private">
+          <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80" alt="Private">
+          <div class="masonry-overlay"><span class="masonry-caption">Private Gala — 300 Guests</span></div>
+        </div>
+        <div class="masonry-item" data-category="corporate">
+          <img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=600&q=80" alt="Launch">
+          <div class="masonry-overlay"><span class="masonry-caption">Product Launch — Dialog</span></div>
+        </div>
+        <div class="masonry-item" data-category="concert">
+          <img src="https://images.unsplash.com/photo-1563841930606-67e2bce48b78?w=600&q=80" alt="Rave">
+          <div class="masonry-overlay"><span class="masonry-caption">Rave Night — Colombo</span></div>
+        </div>
+        <div class="masonry-item" data-category="corporate">
+          <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=600&q=80" alt="Awards">
+          <div class="masonry-overlay"><span class="masonry-caption">MAS Awards Ceremony</span></div>
+        </div>
+        <div class="masonry-item" data-category="private">
+          <img src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=600&q=80" alt="Festival">
+          <div class="masonry-overlay"><span class="masonry-caption">Garden Festival — Galle</span></div>
+        </div>
+        <div class="masonry-item" data-category="concert">
+          <img src="https://images.unsplash.com/photo-1598387181032-a3103a2db5b3?w=600&q=80" alt="Acoustic">
+          <div class="masonry-overlay"><span class="masonry-caption">Acoustic Night — Cinnamon</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENT RESULTS -->
+  <section style="background:var(--off-white);">
+    <div class="container">
+      <div class="reveal" style="text-align:center;margin-bottom:3rem;">
+        <span class="section-label">Results</span>
+        <h2 class="section-title">Events That Made <strong>Headlines</strong></h2>
+        <div class="gold-line" style="margin:1rem auto;"></div>
+      </div>
+      <div class="results-grid">
+        <div class="result-card reveal">
+          <div class="result-card-img"><img src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=500&q=80" alt="At The Lake"></div>
+          <div class="result-card-body">
+            <div class="result-badge"><i class="fa-solid fa-music"></i> Concert</div>
+            <div class="result-card-title">At The Lake</div>
+            <div class="result-stat"><i class="fa-solid fa-users"></i> 2,000+ Crowd</div>
+            <div class="result-stat" style="margin-top:0.25rem;"><i class="fa-solid fa-star"></i> 4.9 / 5.0 Rating</div>
+          </div>
+        </div>
+        <div class="result-card reveal reveal-delay-1">
+          <div class="result-card-img"><img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=500&q=80" alt="Summit"></div>
+          <div class="result-card-body">
+            <div class="result-badge"><i class="fa-solid fa-building"></i> Corporate</div>
+            <div class="result-card-title">Lanka Business Summit</div>
+            <div class="result-stat"><i class="fa-solid fa-briefcase"></i> 35 Brands</div>
+            <div class="result-stat" style="margin-top:0.25rem;"><i class="fa-solid fa-users"></i> 400+ Delegates</div>
+          </div>
+        </div>
+        <div class="result-card reveal reveal-delay-2">
+          <div class="result-card-img"><img src="https://images.unsplash.com/photo-1563841930606-67e2bce48b78?w=500&q=80" alt="Neon Night"></div>
+          <div class="result-card-body">
+            <div class="result-badge"><i class="fa-solid fa-bolt"></i> Outdoor</div>
+            <div class="result-card-title">Neon Night Colombo</div>
+            <div class="result-stat"><i class="fa-solid fa-users"></i> 5,000+ Crowd</div>
+            <div class="result-stat" style="margin-top:0.25rem;"><i class="fa-solid fa-fire"></i> Sold Out</div>
+          </div>
+        </div>
+        <div class="result-card reveal reveal-delay-3">
+          <div class="result-card-img"><img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=500&q=80" alt="MAS Awards"></div>
+          <div class="result-card-body">
+            <div class="result-badge"><i class="fa-solid fa-trophy"></i> Gala</div>
+            <div class="result-card-title">MAS Awards Night</div>
+            <div class="result-stat"><i class="fa-solid fa-users"></i> 800 Guests</div>
+            <div class="result-stat" style="margin-top:0.25rem;"><i class="fa-solid fa-star"></i> 5.0 / 5.0 Rating</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO PREVIEWS -->
+  <section>
+    <div class="container">
+      <div class="reveal" style="margin-bottom:2.5rem;">
+        <span class="section-label">Highlights</span>
+        <h2 class="section-title">Event <strong>Showreel</strong></h2>
+        <div class="gold-line"></div>
+      </div>
+      <div class="video-grid reveal">
+        <div class="video-thumb">
+          <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=900&q=80" alt="Concert Reel">
+          <div class="video-play"><div class="play-btn"><i class="fa-solid fa-play"></i></div></div>
+          <div class="video-caption"><div class="video-caption-title">Concert Highlights 2025</div><div class="video-caption-sub">6 events — 3 min reel</div></div>
+        </div>
+        <div class="video-thumb">
+          <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=900&q=80" alt="Corporate Reel">
+          <div class="video-play"><div class="play-btn"><i class="fa-solid fa-play"></i></div></div>
+          <div class="video-caption"><div class="video-caption-title">Corporate Events Reel</div><div class="video-caption-sub">4 events — 2 min reel</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script>window.SNT_PATH = '';</script>
+<script src="layout.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

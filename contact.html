@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | SNT Events</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ---- CONTACT LAYOUT ---- */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 480px;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    /* ---- CONTACT FORM ---- */
+    .contact-form-wrap {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      padding: 3rem;
+      box-shadow: var(--shadow-mid);
+    }
+
+    /* ---- INFO CARDS ROW ---- */
+    .info-cards-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    /* ---- MAP SECTION ---- */
+    .map-wrap {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      height: 420px;
+      box-shadow: var(--shadow-mid);
+    }
+    .map-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* ---- FAQ ---- */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .faq-item {
+      border: 1px solid var(--cream);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: box-shadow var(--transition);
+    }
+    .faq-item.open { box-shadow: var(--shadow-soft); }
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 1.5rem 1.75rem;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--navy);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: background var(--transition-fast);
+    }
+    .faq-question:hover { background: var(--off-white); }
+    .faq-item.open .faq-question { background: var(--off-white); }
+    .faq-question i {
+      color: var(--gold);
+      font-size: 0.8rem;
+      transition: transform var(--transition);
+      flex-shrink: 0;
+    }
+    .faq-item.open .faq-question i { transform: rotate(180deg); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), padding 0.4s ease;
+      padding: 0 1.75rem;
+    }
+    .faq-item.open .faq-answer { max-height: 300px; padding: 0 1.75rem 1.5rem; }
+    .faq-answer p { font-size: 0.9rem; color: var(--mid-grey); line-height: 1.8; }
+
+    /* ---- SOCIAL CONTACT ROW ---- */
+    .social-contact-row {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    .social-contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.7rem 1.4rem;
+      border-radius: 50px;
+      border: 1.5px solid var(--light-grey);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      text-decoration: none;
+      transition: all var(--transition-fast);
+    }
+    .social-contact-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .social-contact-btn i { font-size: 1rem; }
+
+    /* ---- WHATSAPP HERO BANNER ---- */
+    .whatsapp-banner {
+      background: linear-gradient(135deg, #128c7e 0%, #075e54 100%);
+      border-radius: var(--radius-xl);
+      padding: 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      color: var(--white);
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    .whatsapp-banner i { font-size: 3rem; flex-shrink: 0; }
+    .whatsapp-banner-text h4 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 400;
+      margin-bottom: 0.3rem;
+    }
+    .whatsapp-banner-text p { font-size: 0.88rem; color: rgba(255,255,255,0.75); margin-bottom: 0; }
+    .whatsapp-btn {
+      margin-left: auto;
+      background: rgba(255,255,255,0.15);
+      color: var(--white);
+      padding: 0.75rem 1.75rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1.5px solid rgba(255,255,255,0.35);
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+    }
+    .whatsapp-btn:hover { background: rgba(255,255,255,0.25); border-color: rgba(255,255,255,0.7); }
+
+    @media (max-width: 1024px) {
+      .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+      .info-cards-row { grid-template-columns: 1fr; }
+      .faq-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .contact-form-wrap { padding: 2rem; }
+      .whatsapp-banner { flex-direction: column; text-align: center; }
+      .whatsapp-btn { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <!-- HERO -->
+  <div class="page-hero" style="padding-top:76px;">
+    <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1511578314322-379afb476865?w=1600&q=80');"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <span class="section-label">We'd Love to Hear From You</span>
+      <h1 class="section-title">Get In <strong>Touch</strong></h1>
+    </div>
+  </div>
+
+  <!-- CONTACT INFO CARDS -->
+  <section style="background:var(--off-white);">
+    <div class="container">
+      <div class="reveal" style="text-align:center;margin-bottom:3rem;">
+        <span class="section-label">Reach Us</span>
+        <h2 class="section-title">How to Find <strong>Us</strong></h2>
+        <div class="gold-line" style="margin:1rem auto;"></div>
+      </div>
+      <div class="info-cards-row">
+        <div class="info-card reveal">
+          <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+          <div>
+            <div class="info-label">Phone</div>
+            <div class="info-value">070 554 2542</div>
+            <div style="font-size:0.8rem;color:var(--mid-grey);margin-top:0.3rem;">Mon – Sat, 9am – 6pm</div>
+          </div>
+        </div>
+        <div class="info-card reveal reveal-delay-1">
+          <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+          <div>
+            <div class="info-label">Email</div>
+            <div class="info-value">hello@sntevents.lk</div>
+            <div style="font-size:0.8rem;color:var(--mid-grey);margin-top:0.3rem;">We reply within 24 hours</div>
+          </div>
+        </div>
+        <div class="info-card reveal reveal-delay-2">
+          <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+          <div>
+            <div class="info-label">Office</div>
+            <div class="info-value">42 Galle Road, Col 03</div>
+            <div style="font-size:0.8rem;color:var(--mid-grey);margin-top:0.3rem;">Colombo, Sri Lanka</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTACT SECTION -->
+  <section>
+    <div class="container">
+      <div class="contact-layout">
+
+        <!-- LEFT: FORM -->
+        <div class="reveal">
+          <span class="section-label">Send a Message</span>
+          <h2 class="section-title">Tell Us About Your <strong>Event</strong></h2>
+          <div class="gold-line"></div>
+          <p style="color:var(--mid-grey);line-height:1.8;margin-bottom:2rem;">Fill in the form and our team will get back to you within one business day with a tailored proposal.</p>
+
+          <div class="contact-form-wrap">
+            <form class="snt-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Full Name</label>
+                  <input type="text" placeholder="Your full name" required>
+                </div>
+                <div class="form-group">
+                  <label>Phone Number</label>
+                  <input type="tel" placeholder="+94 7X XXX XXXX">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Email Address</label>
+                  <input type="email" placeholder="you@company.com" required>
+                </div>
+                <div class="form-group">
+                  <label>Company / Organisation</label>
+                  <input type="text" placeholder="Company name (optional)">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Event Type</label>
+                  <select>
+                    <option value="">Select event type</option>
+                    <option>Corporate Conference</option>
+                    <option>Product Launch</option>
+                    <option>Concert / Live Show</option>
+                    <option>Award Gala</option>
+                    <option>Private Function</option>
+                    <option>Artist Booking</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Estimated Event Date</label>
+                  <input type="date">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Expected Guest Count</label>
+                <select>
+                  <option value="">Select guest count</option>
+                  <option>Under 50</option>
+                  <option>50 – 200</option>
+                  <option>200 – 500</option>
+                  <option>500 – 1,000</option>
+                  <option>1,000 – 5,000</option>
+                  <option>5,000+</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Message</label>
+                <textarea placeholder="Tell us about your vision, venue preferences, budget range, and any special requirements..." style="min-height:140px;"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:1rem;">
+                Send Message <i class="fa-solid fa-paper-plane"></i>
+              </button>
+              <p style="font-size:0.78rem;color:var(--mid-grey);text-align:center;margin-top:1rem;">
+                <i class="fa-solid fa-lock" style="color:var(--gold);"></i>
+                Your information is private and will never be shared.
+              </p>
+            </form>
+          </div>
+
+          <!-- WhatsApp Banner -->
+          <div class="whatsapp-banner reveal">
+            <i class="fa-brands fa-whatsapp"></i>
+            <div class="whatsapp-banner-text">
+              <h4>Prefer to Chat Directly?</h4>
+              <p>Reach us instantly on WhatsApp for quick queries and real-time support.</p>
+            </div>
+            <a href="https://wa.me/94705542542" class="whatsapp-btn" target="_blank">
+              <i class="fa-brands fa-whatsapp"></i> Chat Now
+            </a>
+          </div>
+
+          <!-- Social Links -->
+          <div style="margin-top:2rem;">
+            <div style="font-size:0.8rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--mid-grey);margin-bottom:1rem;">Follow Us</div>
+            <div class="social-contact-row">
+              <a href="#" class="social-contact-btn"><i class="fa-brands fa-instagram"></i> Instagram</a>
+              <a href="#" class="social-contact-btn"><i class="fa-brands fa-facebook-f"></i> Facebook</a>
+              <a href="#" class="social-contact-btn"><i class="fa-brands fa-youtube"></i> YouTube</a>
+              <a href="#" class="social-contact-btn"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: MAP + HOURS -->
+        <div>
+          <div class="reveal">
+            <span class="section-label">Our Location</span>
+            <h2 class="section-title" style="font-size:2rem;">Find Our <strong>Office</strong></h2>
+            <div class="gold-line"></div>
+          </div>
+          <div class="map-wrap reveal">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.798467128556!2d79.84999!3d6.9108!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae25963120b1509%3A0x2db2c18a3f76e7f4!2sColombo%2003%2C%20Sri%20Lanka!5e0!3m2!1sen!2s!4v1620000000000"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="SNT Events Office Location">
+            </iframe>
+          </div>
+          <div class="reveal" style="margin-top:2rem;">
+            <div class="info-card" style="margin-bottom:1rem;">
+              <div class="info-icon"><i class="fa-regular fa-clock"></i></div>
+              <div>
+                <div class="info-label">Office Hours</div>
+                <div class="info-value" style="font-size:0.88rem;line-height:1.7;">
+                  Monday – Friday: 9:00 AM – 6:00 PM<br>
+                  Saturday: 9:00 AM – 1:00 PM<br>
+                  <span style="color:var(--mid-grey);font-size:0.8rem;">Sunday & Public Holidays: Closed</span>
+                </div>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="info-icon"><i class="fa-solid fa-car"></i></div>
+              <div>
+                <div class="info-label">Getting Here</div>
+                <div class="info-value" style="font-size:0.88rem;line-height:1.7;">
+                  Located on Galle Road, Colombo 03.<br>
+                  <span style="color:var(--mid-grey);font-size:0.8rem;">Parking available at the building. 5 minutes from Kollupitiya station.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /contact-layout -->
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section style="background:var(--off-white);">
+    <div class="container">
+      <div class="reveal" style="text-align:center;margin-bottom:3rem;">
+        <span class="section-label">Common Questions</span>
+        <h2 class="section-title">Frequently Asked <strong>Questions</strong></h2>
+        <div class="gold-line" style="margin:1rem auto;"></div>
+        <p class="section-subtitle" style="margin:0 auto;">Can't find your answer here? Call us directly on 070 554 2542 or send a message above.</p>
+      </div>
+      <div class="faq-grid reveal">
+
+        <div class="faq-item">
+          <button class="faq-question">
+            How far in advance should I book SNT Events?
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>For large-scale concerts and corporate events, we recommend booking at least 3–6 months in advance to ensure venue availability, artist bookings, and full production planning. For smaller events, 4–6 weeks is typically sufficient.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            Do you manage events outside of Colombo?
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Absolutely. We regularly produce events across Sri Lanka — in Kandy, Galle, Negombo, Nuwara Eliya, and beyond. We also coordinate international artist tours with full regional logistics.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            What is the minimum budget for a corporate event?
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Our corporate event packages start from LKR 500,000 for smaller gatherings and scale according to guest count, venue, production, and catering requirements. We'll tailor a proposal to match your goals and budget.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            Can I book an artist directly through SNT Events?
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Yes. SNT Events manages and represents a roster of Sri Lanka's top artists. You can submit an artist booking request through our Artists page or contact us directly to discuss availability, fees, and requirements.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            Do you provide audio-visual equipment?
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Yes. We own and operate a full inventory of professional AV equipment including line array sound systems, LED video walls, moving head lighting rigs, and live streaming infrastructure for all event scales.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            How does the ticket purchasing process work?
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Tickets can be purchased online through our Tickets page using PayHere or KOKO payment methods. Upon successful payment, a QR-coded e-ticket is sent to your email for seamless entry at the venue.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            What happens if an event is cancelled or postponed?
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>In the rare event of a cancellation or postponement, all ticket holders are notified immediately via email and our social media channels. Refunds or exchanges are processed promptly in accordance with our cancellation policy.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            Do you offer event photography and videography?
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Yes. We have an in-house creative team offering multi-camera video production, drone photography, highlight reels, and full event documentation packages that can be added to any event booking.</p>
+          </div>
+        </div>
+
+      </div><!-- /faq-grid -->
+    </div>
+  </section>
+
+</main>
+
+<script>window.SNT_PATH = '';</script>
+<script src="layout.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

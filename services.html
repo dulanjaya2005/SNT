@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Services | SNT Events</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .services-detail {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      padding: 6rem 0;
+      border-bottom: 1px solid var(--cream);
+    }
+    .services-detail:last-child { border-bottom: none; }
+    .services-detail.reverse { direction: rtl; }
+    .services-detail.reverse > * { direction: ltr; }
+    .service-detail-img {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      height: 440px;
+    }
+    .service-detail-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+    .service-detail-img:hover img { transform: scale(1.04); }
+    .service-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin: 1.5rem 0;
+    }
+    .service-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.92rem;
+      color: var(--charcoal);
+    }
+    .service-list li i { color: var(--gold); font-size: 0.8rem; }
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+    .process-step {
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+    .process-num {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 300;
+      color: var(--gold-pale);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .process-icon {
+      width: 56px; height: 56px;
+      background: var(--navy);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold);
+      font-size: 1.2rem;
+      margin: 0 auto 1rem;
+    }
+    .process-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+    .process-desc { font-size: 0.85rem; color: var(--mid-grey); line-height: 1.6; }
+    @media (max-width: 768px) {
+      .services-detail { grid-template-columns: 1fr; gap: 2rem; }
+      .services-detail.reverse { direction: ltr; }
+      .process-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .process-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<main>
+  <div class="page-hero" style="padding-top:76px;">
+    <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1600&q=80');"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <span class="section-label">What We Offer</span>
+      <h1 class="section-title">Our <strong>Services</strong></h1>
+    </div>
+  </div>
+
+  <!-- Services Detail -->
+  <section>
+    <div class="container">
+
+      <div class="services-detail reveal">
+        <div class="service-detail-img">
+          <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=900&q=80" alt="Corporate Events">
+        </div>
+        <div>
+          <span class="section-label">Service 01</span>
+          <h2 class="section-title">Corporate <strong>Events</strong></h2>
+          <div class="gold-line"></div>
+          <p style="color:var(--mid-grey);line-height:1.8;margin-bottom:1rem;">We craft professional corporate experiences that elevate your brand, engage your stakeholders, and leave lasting impressions. From intimate board dinners to large-scale conferences.</p>
+          <ul class="service-list">
+            <li><i class="fa-solid fa-circle-check"></i> Annual General Meetings & Conferences</li>
+            <li><i class="fa-solid fa-circle-check"></i> Product Launches & Brand Activations</li>
+            <li><i class="fa-solid fa-circle-check"></i> Award Ceremonies & Gala Dinners</li>
+            <li><i class="fa-solid fa-circle-check"></i> Team Building & Corporate Retreats</li>
+            <li><i class="fa-solid fa-circle-check"></i> Exhibition Booths & Trade Shows</li>
+          </ul>
+          <a href="corporate.html" class="btn btn-primary">Explore Corporate <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="services-detail reverse reveal">
+        <div class="service-detail-img">
+          <img src="https://images.unsplash.com/photo-1460723237483-7a6dc9d0b212?w=900&q=80" alt="Concerts">
+        </div>
+        <div>
+          <span class="section-label">Service 02</span>
+          <h2 class="section-title">Concerts <strong>&amp; Live Shows</strong></h2>
+          <div class="gold-line"></div>
+          <p style="color:var(--mid-grey);line-height:1.8;margin-bottom:1rem;">From stadium spectacles to rooftop performances, our concert production team delivers technically flawless and visually stunning live events that resonate long after the last note.</p>
+          <ul class="service-list">
+            <li><i class="fa-solid fa-circle-check"></i> Stadium & Arena Concerts</li>
+            <li><i class="fa-solid fa-circle-check"></i> Outdoor Music Festivals</li>
+            <li><i class="fa-solid fa-circle-check"></i> Intimate Venue Shows</li>
+            <li><i class="fa-solid fa-circle-check"></i> International Artist Tours</li>
+            <li><i class="fa-solid fa-circle-check"></i> Live Streaming & Hybrid Events</li>
+          </ul>
+          <a href="concerts.html" class="btn btn-primary">Explore Concerts <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="services-detail reveal">
+        <div class="service-detail-img">
+          <img src="https://images.unsplash.com/photo-1598387181032-a3103a2db5b3?w=900&q=80" alt="Artist Management">
+        </div>
+        <div>
+          <span class="section-label">Service 03</span>
+          <h2 class="section-title">Artist <strong>Management</strong></h2>
+          <div class="gold-line"></div>
+          <p style="color:var(--mid-grey);line-height:1.8;margin-bottom:1rem;">Our artist management division represents and nurtures Sri Lanka's most exciting talent. We provide full-spectrum support — from daily bookings to long-term career strategy.</p>
+          <ul class="service-list">
+            <li><i class="fa-solid fa-circle-check"></i> Artist Representation & Booking</li>
+            <li><i class="fa-solid fa-circle-check"></i> Brand Partnership & Endorsements</li>
+            <li><i class="fa-solid fa-circle-check"></i> Tour Planning & Rider Management</li>
+            <li><i class="fa-solid fa-circle-check"></i> PR, Media & Social Strategy</li>
+            <li><i class="fa-solid fa-circle-check"></i> Music Production Connections</li>
+          </ul>
+          <a href="artists.html" class="btn btn-primary">Explore Artists <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- OUR PROCESS -->
+  <section style="background:var(--off-white);">
+    <div class="container">
+      <div class="reveal" style="text-align:center;margin-bottom:3.5rem;">
+        <span class="section-label">How It Works</span>
+        <h2 class="section-title">Our <strong>Process</strong></h2>
+        <div class="gold-line" style="margin:1rem auto;"></div>
+        <p class="section-subtitle" style="margin:0 auto;">We follow a proven, transparent process to bring your vision to life with zero surprises.</p>
+      </div>
+      <div class="process-grid">
+        <div class="process-step reveal reveal-delay-1">
+          <div class="process-num">01</div>
+          <div class="process-icon"><i class="fa-solid fa-comments"></i></div>
+          <div class="process-title">Discovery Call</div>
+          <p class="process-desc">We sit down with you to understand your vision, objectives, and budget in complete detail.</p>
+        </div>
+        <div class="process-step reveal reveal-delay-2">
+          <div class="process-num">02</div>
+          <div class="process-icon"><i class="fa-solid fa-pencil-ruler"></i></div>
+          <div class="process-title">Concept Design</div>
+          <p class="process-desc">Our creative team develops a detailed event proposal, mood boards, and budget breakdown.</p>
+        </div>
+        <div class="process-step reveal reveal-delay-3">
+          <div class="process-num">03</div>
+          <div class="process-icon"><i class="fa-solid fa-gears"></i></div>
+          <div class="process-title">Production</div>
+          <p class="process-desc">We handle every vendor, permit, technical requirement, and logistics with military precision.</p>
+        </div>
+        <div class="process-step reveal reveal-delay-4">
+          <div class="process-num">04</div>
+          <div class="process-icon"><i class="fa-solid fa-star"></i></div>
+          <div class="process-title">Flawless Delivery</div>
+          <p class="process-desc">On the day, our on-site team ensures everything runs smoothly while you enjoy the experience.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="background:var(--navy);text-align:center;padding:5rem 3rem;">
+    <div class="reveal">
+      <span class="section-label" style="color:var(--gold-light);">Ready to Start</span>
+      <h2 class="section-title" style="color:var(--white);">Let's Build Your <strong>Dream Event</strong></h2>
+      <p class="section-subtitle" style="color:rgba(255,255,255,0.6);margin:0 auto 2rem;">Schedule a free discovery call with our event consultants today.</p>
+      <a href="contact.html" class="btn btn-primary"><i class="fa-solid fa-phone"></i> Book a Consultation</a>
+    </div>
+  </section>
+</main>
+
+<script>window.SNT_PATH = '';</script>
+<script src="layout.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
